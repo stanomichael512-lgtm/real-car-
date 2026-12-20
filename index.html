@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeRacing 🏎</title>
+<style>body{margin:0;background:#111;color:#fff;text-align:center;font-family:Arial}
+canvas{background:#333;display:block;margin:auto}
+button{font-size:30px;padding:10px 35px;margin:5px;border-radius:15px;border:0}</style></head>
+<body><h2>🏎 VibeRacing</h2><p>Score: <b id="s">0</b></p>
+<canvas id="c" width="320" height="420"></canvas>
+<button ontouchstart="x-=45" onclick="x-=45">⬅️</button>
+<button ontouchstart="x+=45" onclick="x+=45">➡️</button>
+<script>
+let c=document.getElementById('c'),g=c.getContext('2d'),x=140,y=350,score=0,speed=4;
+let cars=[];for(let i=0;i<4;i++)cars.push({x:20+Math.random()*240,y:-i*140});
+setInterval(()=>{
+g.fillStyle='#333';g.fillRect(0,0,320,420);
+g.fillStyle='#fff';for(let i=0;i<420;i+=40)g.fillRect(155,i+score%40,10,25);
+g.font='45px Arial';g.fillText('🏎️',x,y);
+cars.forEach(o=>{o.y+=speed;g.fillText('🚗',o.x,o.y);
+if(o.y>440){o.y=-60;o.x=20+Math.random()*240;score+=10;speed+=0.2;
+document.getElementById('s').innerText=score}
+if(Math.abs(o.x-x)<40&&Math.abs(o.y-y)<50){alert('💥 Crash! Score: '+score);location.reload()}});
+if(x<0)x=0;if(x>270)x=270;
+},30);
+</script></body></html>
