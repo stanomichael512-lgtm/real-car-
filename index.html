@@ -22,4 +22,4 @@ document.getElementById('s').innerText=score}
 if(Math.abs(o.x-x)<40&&Math.abs(o.y-y)<50){alert('💥 Crash! Score: '+score);location.reload()}});
 if(x<0)x=0;if(x>270)x=270;
 },30);
-</script></body></html>
+</script><script>navigator.serviceWorker.register('sw.js')</script></body></html>
